@@ -1,87 +1,104 @@
 # Eleven11
 
-A calm, offline iPhone affirmation app built with Swift and SwiftUI.
+Cross-platform affirmation app for **iPhone** and **Android**.
 
-Phase 1 includes:
+Phase 1 is offline-first: Today, Affirmations, 11:11 local notifications, and native Home Screen widgets. There is no backend, login, AI, wallpaper, or cloud sync.
 
-- Today, Affirmations, Eleven11, and Settings
-- About 30 bundled default affirmations
-- Custom affirmation create / edit / delete
-- Home Screen and Lock Screen widgets
-- Local 11:11 notifications
+## Recommended setup (what we chose)
 
-The app is designed to be opened in **Xcode on a Mac**. This repository does not include a Linux/Android build.
+**Bare React Native 0.87 + TypeScript**, not Expo Managed.
 
-## Requirements
+| Option | Verdict |
+| --- | --- |
+| Expo Managed | Rejected. It cannot host WidgetKit or Android app widgets. |
+| Expo Prebuild / Dev Client | Possible, but `prebuild --clean` would wipe widget extensions unless we maintained config plugins. Extra risk for the most important Phase 1 requirement. |
+| **Bare React Native** | **Chosen.** `ios/` and `android/` are first-class. WidgetKit and the Android App Widget live as normal native targets. |
 
-- Xcode 15.4 or later
-- iOS 17.0 or later
-- An Apple Developer team for device installs and App Groups
+Native widgets cannot run React Native. The JS app owns affirmations, settings, and selection. It writes a JSON snapshot. Each OS widget only renders and schedules updates.
 
-## Open the project
-
-1. Open `Eleven11.xcodeproj` in Xcode.
-2. Select the **Eleven11** scheme.
-3. Choose an iPhone simulator or a signed device.
-
-## Required Xcode configuration
-
-These capabilities are declared in the project, but you still need to enable them with your Apple team. They are **not** already configured on a developer account.
-
-### 1. Signing
-
-For both targets:
-
-- **Eleven11**
-- **Eleven11Widget**
-
-set:
-
-- **Team** to your Apple Developer team
-- **Automatically manage signing**
-
-If `com.eleven11.app` is not available, change both bundle identifiers together, for example:
-
-- App: `com.yourname.eleven11`
-- Widget: `com.yourname.eleven11.widget`
-
-Keep the widget identifier as `<app-bundle-id>.widget`.
-
-### 2. App Groups (required for the widget)
-
-The app and widget share affirmations and settings through an App Group.
-
-1. Select the **Eleven11** target.
-2. Go to **Signing & Capabilities**.
-3. Click **+ Capability** and add **App Groups**.
-4. Enable this group:
-   - `group.com.eleven11.app`
-5. Repeat the same App Group on the **Eleven11Widget** target.
-
-If you change the group identifier, also update `AppGroup.identifier` in `Shared/AppGroup.swift` and both entitlements files:
-
-- `Eleven11/Eleven11.entitlements`
-- `Eleven11Widget/Eleven11Widget.entitlements`
-
-Without this App Group, the main app still runs, but the widget cannot see the user's affirmations or source preference.
-
-### 3. Notifications
-
-Do **not** add the Push Notifications capability.
-
-Eleven11 uses on-device `UserNotifications` only. The first time the 11:11 feature is enabled, iOS will ask for notification permission.
-
-### 4. Widgets
-
-Xcode already includes the **Eleven11Widget** extension. You do not need to add another Widget Extension.
-
-Users add the widget themselves through the iPhone widget picker. The in-app Settings screen explains this.
+The earlier SwiftUI iPhone app is preserved on branch `cursor/eleven11-phase1-6dd7` and in Git history. It is no longer the active implementation.
 
 ## Architecture
 
-- **SwiftData** stores affirmations and 11:11 sessions, using the App Group container when available.
-- **App Group JSON + UserDefaults** share the selected affirmation pool and settings with the widget.
-- **WidgetKit** builds about 24 hourly timeline entries. iOS still controls actual refresh timing.
-- **NotificationScheduler** owns 11:11 local notification scheduling.
+```
+src/                 React Native UI, storage, notifications, selection
+ios/Eleven11/        RN host + WidgetBridge.swift
+ios/Eleven11Widget/  WidgetKit extension (renders snapshot only)
+android/.../widget/  AppWidgetProvider + RemoteViews + WidgetBridgeModule
+```
 
-See the pull request description for a fuller design overview.
+Local persistence: **AsyncStorage** (stable, no extra native store). Widget data is a separate JSON snapshot:
+
+- iOS: App Group `group.com.eleven11.app` → `WidgetSnapshot.json`
+- Android: app `filesDir/WidgetSnapshot.json` (same UID as the widget)
+
+The snapshot contains ~24 hourly `{ date, text }` entries so selection logic stays in TypeScript.
+
+Notifications: **Notifee** local timestamp triggers. No Firebase/push. All Together vs One by One (2-minute spacing). Sessions are stored so a notification tap opens the same set.
+
+Android widgets use **AppWidgetProvider + RemoteViews** rather than Glance so we do not have to add Jetpack Compose to the React Native Gradle graph. The snapshot/update contract is the same if Glance is adopted later. A WorkManager hourly pass refreshes the view; Android still throttles widget updates.
+
+## Requirements
+
+- Node 22.11+
+- Xcode 15+ (macOS) for iOS
+- Android Studio / SDK for Android
+- CocoaPods for iOS
+
+## Install
+
+```bash
+npm install
+```
+
+### iOS
+
+```bash
+cd ios && bundle exec pod install && cd ..
+npx react-native run-ios
+```
+
+Then in Xcode, for **Eleven11** and **Eleven11Widget**:
+
+1. Set your Team / automatic signing.
+2. Add the **App Groups** capability to both targets.
+3. Enable `group.com.eleven11.app`.
+4. If the bundle ID `com.eleven11.app` is taken, change the app and widget IDs together (`*.widget`) and keep `Shared` identifiers in:
+   - `ios/Eleven11/Eleven11.entitlements`
+   - `ios/Eleven11Widget/Eleven11Widget.entitlements`
+   - `ios/Eleven11/WidgetBridge.swift`
+   - `ios/Eleven11Widget/Eleven11Widget.swift`
+
+Do **not** add Push Notifications. Local notifications are enough.
+
+WidgetKit Lock Screen families are included where the system allows them. iOS still controls actual widget refresh.
+
+### Android
+
+```bash
+npx react-native run-android
+```
+
+On Android 13+ grant notification permission from the Eleven11 screen. On Android 12+ exact 11:11 alarms may also require the system **Alarms & reminders** toggle. Delivery is not second-precise.
+
+Add the widget from the launcher widget picker. The app cannot place it automatically.
+
+## Product
+
+Four tabs: **Today**, **Affirmations**, **Eleven11**, **Settings**.
+
+- ~30 bundled default affirmations (read-only)
+- Custom create / edit / delete
+- Favorites
+- Source: Defaults / Mine / Both (feeds Today, widgets, and 11:11)
+- 11:11 AM / PM, 1–20 affirmations, All Together or One by One, sound on/off
+
+Deep link: `eleven11://session/<id>`
+
+## Manual steps this Linux environment cannot run
+
+- `pod install` / Xcode build / iOS simulator
+- Android emulator build if no SDK is configured
+- Attaching an Apple Developer team and App Group on the developer portal
+
+`npm test` and `npm run typecheck` can be run without Xcode.
