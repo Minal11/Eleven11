@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="eleven_background">#1A1216</color>
+    <color name="eleven_text">#FFFBFC</color>
+    <color name="eleven_secondary">#C4A8B2</color>
+    <color name="eleven_primary">#E99AAF</color>
+    <color name="eleven_surface">#2C1E24</color>
+</resources>
