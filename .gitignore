@@ -25,3 +25,8 @@ xcuserdata/
 *~
 .idea/
 .vscode/
+
+# Historical React Native leftovers (do not restore into this tree)
+node_modules/
+npm-debug.log*
+yarn-error.log*

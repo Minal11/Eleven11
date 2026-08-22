@@ -1,6 +1,8 @@
 # Eleven11
 
-A calm, offline iPhone affirmation app built with Swift and SwiftUI.
+A calm, offline **iPhone-only** affirmation app built with Swift and SwiftUI.
+
+This branch restores the native Phase 1 implementation from `cursor/eleven11-phase1-6dd7` (`67c1f285941f79bfdf27423d982383e467692caa`). It is not a React Native or Android project.
 
 Phase 1 includes:
 
@@ -10,19 +12,43 @@ Phase 1 includes:
 - Home Screen and Lock Screen widgets
 - Local 11:11 notifications
 
-The app is designed to be opened in **Xcode on a Mac**. This repository does not include a Linux/Android build.
+The app is designed to be opened in **Xcode on a Mac**. This repository does not include a Linux or Android build.
 
 ## Requirements
 
+- A Mac
 - Xcode 15.4 or later
 - iOS 17.0 or later
 - An Apple Developer team for device installs and App Groups
 
-## Open the project
+## First commands on a Mac
 
-1. Open `Eleven11.xcodeproj` in Xcode.
-2. Select the **Eleven11** scheme.
-3. Choose an iPhone simulator or a signed device.
+From Terminal:
+
+```bash
+git clone https://github.com/Minal11/Eleven11.git
+cd Eleven11
+git checkout cursor/restore-swiftui-6dd7
+open Eleven11.xcodeproj
+```
+
+If the repository is already cloned:
+
+```bash
+cd Eleven11
+git fetch origin
+git checkout cursor/restore-swiftui-6dd7
+open Eleven11.xcodeproj
+```
+
+Do **not** run `npm install`, CocoaPods, Expo, or Android Studio. Open `Eleven11.xcodeproj` only.
+
+## Open and run
+
+1. In Xcode, select the **Eleven11** scheme (top-left scheme selector).
+2. Choose an iPhone simulator, or a signed physical iPhone.
+3. Complete the signing and App Groups steps below before the first device run.
+4. Press **Product → Run** (⌘R).
 
 ## Required Xcode configuration
 
@@ -83,5 +109,7 @@ Users add the widget themselves through the iPhone widget picker. The in-app Set
 - **App Group JSON + UserDefaults** share the selected affirmation pool and settings with the widget.
 - **WidgetKit** builds about 24 hourly timeline entries. iOS still controls actual refresh timing.
 - **NotificationScheduler** owns 11:11 local notification scheduling.
+
+All Together and One by One both freeze the selected affirmations into an `Eleven11Session` before scheduling. Tapping a notification opens that same stored session.
 
 See the pull request description for a fuller design overview.
