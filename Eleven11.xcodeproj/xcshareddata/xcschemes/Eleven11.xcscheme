@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E110000000000000000082"
+               BlueprintIdentifier = "E11000000000000000000082"
                BuildableName = "Eleven11.app"
                BlueprintName = "Eleven11"
                ReferencedContainer = "container:Eleven11.xcodeproj">
@@ -43,7 +43,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E110000000000000000082"
+            BlueprintIdentifier = "E11000000000000000000082"
             BuildableName = "Eleven11.app"
             BlueprintName = "Eleven11"
             ReferencedContainer = "container:Eleven11.xcodeproj">
@@ -60,7 +60,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E110000000000000000082"
+            BlueprintIdentifier = "E11000000000000000000082"
             BuildableName = "Eleven11.app"
             BlueprintName = "Eleven11"
             ReferencedContainer = "container:Eleven11.xcodeproj">

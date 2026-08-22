@@ -60,7 +60,11 @@ class IDs:
         self.n = 1
 
     def next(self) -> str:
-        value = f"E11000000000000000{self.n:04X}"
+        # Xcode requires 24-character hexadecimal object IDs (96-bit).
+        # Shorter IDs cause: "The project is damaged and cannot be opened due to a parse error."
+        value = f"E1100000000000000000{self.n:04X}"
+        if len(value) != 24:
+            raise ValueError(f"PBX object ID must be 24 hex chars, got {len(value)}: {value}")
         self.n += 1
         return value
 
@@ -732,13 +736,27 @@ def generate_pbxproj() -> None:
             continue
         out.append(f"\n/* Begin {section} section */\n")
         for ident, body in items:
-            out.append(f"\t\t{ident} /* item */ = {body}\n")
+            # OpenStep dictionaries used as values must end with `};`
+            out.append(f"\t\t{ident} /* item */ = {body};\n")
         out.append(f"/* End {section} section */\n")
     out.append(f"\t}};\n\trootObject = {project_id} /* Project object */;\n}}\n")
 
     project_dir = ROOT / "Eleven11.xcodeproj"
     project_dir.mkdir(parents=True, exist_ok=True)
     (project_dir / "project.pbxproj").write_text("".join(out))
+
+    workspace = project_dir / "project.xcworkspace"
+    workspace.mkdir(parents=True, exist_ok=True)
+    (workspace / "contents.xcworkspacedata").write_text(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "self:">
+   </FileRef>
+</Workspace>
+"""
+    )
 
     schemes = project_dir / "xcshareddata" / "xcschemes"
     schemes.mkdir(parents=True, exist_ok=True)
