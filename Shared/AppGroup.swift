@@ -3,7 +3,7 @@ import Foundation
 enum AppGroup {
     /// App Group identifier shared by the Eleven11 app and widget.
     /// Must be enabled for both targets in Xcode Signing & Capabilities.
-    static let identifier = "group.com.eleven11.app"
+    static let identifier = "group.com.minalkondawar.eleven11"
 
     static var containerURL: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: identifier)
