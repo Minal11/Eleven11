@@ -8,25 +8,28 @@ struct Eleven11SessionView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                ElevenColor.background.ignoresSafeArea()
+                ElevenBackground(style: .moment)
 
                 ScrollViewReader { proxy in
                     ScrollView {
-                        VStack(spacing: ElevenSpacing.xxl) {
+                        VStack(spacing: ElevenSpacing.xl) {
                             Text(ElevenBrand.moment)
-                                .font(ElevenFont.brand)
-                                .tracking(8)
-                                .foregroundStyle(ElevenColor.secondaryText)
+                                .font(ElevenFont.moment)
+                                .foregroundStyle(ElevenGradient.rose)
+                                .shadow(color: ElevenColor.glow.opacity(0.4), radius: 16)
                                 .padding(.top, ElevenSpacing.lg)
 
                             ForEach(Array(texts.enumerated()), id: \.offset) { index, text in
-                                Text(text)
-                                    .font(.system(size: 28, weight: .light))
-                                    .foregroundStyle(ElevenColor.primaryText)
-                                    .multilineTextAlignment(.center)
-                                    .lineSpacing(8)
-                                    .padding(.horizontal, ElevenSpacing.xl)
-                                    .id(index)
+                                GlassCard {
+                                    Text(text)
+                                        .font(ElevenFont.affirmation(size: 26))
+                                        .foregroundStyle(ElevenColor.primaryText)
+                                        .multilineTextAlignment(.center)
+                                        .lineSpacing(8)
+                                        .frame(maxWidth: .infinity)
+                                }
+                                .padding(.horizontal, ElevenSpacing.lg)
+                                .id(index)
                             }
                         }
                         .padding(.bottom, ElevenSpacing.xxl)
@@ -43,10 +46,12 @@ struct Eleven11SessionView: View {
                     }
                 }
             }
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                         .fontWeight(.medium)
+                        .foregroundStyle(ElevenColor.deepRose)
                 }
             }
         }

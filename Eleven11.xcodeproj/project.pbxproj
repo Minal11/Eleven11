@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		743B4EF3B0B5F3731E7D6AD6 /* FloatingAddButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04742759D5B150255EB830F /* FloatingAddButton.swift */; };
+		B7EF47BBA6AFA16244DEF658 /* RoseAccent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1BB4B85B3C64B8B23096202 /* RoseAccent.swift */; };
+		D0E84E77A2D07071E65F2F06 /* ElevenBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40BC45ACA0974C7391E53D4A /* ElevenBackground.swift */; };
 		E1100000000000000000002E /* Eleven11App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11000000000000000000001 /* Eleven11App.swift */; };
 		E1100000000000000000002F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11000000000000000000002 /* RootView.swift */; };
 		E11000000000000000000030 /* DeepLinkRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11000000000000000000003 /* DeepLinkRouter.swift */; };
@@ -55,6 +58,8 @@
 		E1100000000000000000005B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E11000000000000000000026 /* PrivacyInfo.xcprivacy */; };
 		E1100000000000000000005C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E11000000000000000000029 /* Assets.xcassets */; };
 		E1100000000000000000005D /* Eleven11Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1100000000000000000002D /* Eleven11Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E7A1466287262E65446902F6 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009F4F93AD51C7F7CD53955E /* GlassCard.swift */; };
+		EA2446B4BCC412FB967905B8 /* FavoriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BEB485083FF6C92F874032D /* FavoriteButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -82,6 +87,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		009F4F93AD51C7F7CD53955E /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		0BEB485083FF6C92F874032D /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
+		40BC45ACA0974C7391E53D4A /* ElevenBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevenBackground.swift; sourceTree = "<group>"; };
 		E11000000000000000000001 /* Eleven11App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Eleven11App.swift; sourceTree = "<group>"; };
 		E11000000000000000000002 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		E11000000000000000000003 /* DeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkRouter.swift; sourceTree = "<group>"; };
@@ -127,6 +135,8 @@
 		E1100000000000000000002B /* Eleven11Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Eleven11Widget.entitlements; sourceTree = "<group>"; };
 		E1100000000000000000002C /* Eleven11.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Eleven11.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E1100000000000000000002D /* Eleven11Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Eleven11Widget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1BB4B85B3C64B8B23096202 /* RoseAccent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoseAccent.swift; sourceTree = "<group>"; };
+		F04742759D5B150255EB830F /* FloatingAddButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingAddButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -153,6 +163,11 @@
 				E11000000000000000000016 /* AffirmationCard.swift */,
 				E11000000000000000000017 /* SourceBadge.swift */,
 				E11000000000000000000018 /* FilterChip.swift */,
+				40BC45ACA0974C7391E53D4A /* ElevenBackground.swift */,
+				009F4F93AD51C7F7CD53955E /* GlassCard.swift */,
+				0BEB485083FF6C92F874032D /* FavoriteButton.swift */,
+				F04742759D5B150255EB830F /* FloatingAddButton.swift */,
+				E1BB4B85B3C64B8B23096202 /* RoseAccent.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -460,6 +475,11 @@
 				E11000000000000000000050 /* DefaultAffirmations.swift in Sources */,
 				E11000000000000000000052 /* AffirmationSelectionService.swift in Sources */,
 				E11000000000000000000054 /* WidgetSnapshot.swift in Sources */,
+				D0E84E77A2D07071E65F2F06 /* ElevenBackground.swift in Sources */,
+				E7A1466287262E65446902F6 /* GlassCard.swift in Sources */,
+				EA2446B4BCC412FB967905B8 /* FavoriteButton.swift in Sources */,
+				743B4EF3B0B5F3731E7D6AD6 /* FloatingAddButton.swift in Sources */,
+				B7EF47BBA6AFA16244DEF658 /* RoseAccent.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

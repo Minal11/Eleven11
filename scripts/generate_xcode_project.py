@@ -34,6 +34,11 @@ APP_SOURCES = [
     ("Views/Components", "AffirmationCard.swift"),
     ("Views/Components", "SourceBadge.swift"),
     ("Views/Components", "FilterChip.swift"),
+    ("Views/Components", "ElevenBackground.swift"),
+    ("Views/Components", "GlassCard.swift"),
+    ("Views/Components", "FavoriteButton.swift"),
+    ("Views/Components", "FloatingAddButton.swift"),
+    ("Views/Components", "RoseAccent.swift"),
 ]
 
 SHARED_SOURCES = [
@@ -214,7 +219,7 @@ def write_assets() -> None:
     (app_assets / "Contents.json").write_text(
         json.dumps({"info": {"author": "xcode", "version": 1}}, indent=2) + "\n"
     )
-    dusty = ("0.788", "0.435", "0.541")
+    dusty = ("0.902", "0.435", "0.569")
     blush = ("1.000", "0.969", "0.976")
     plum = ("0.102", "0.071", "0.086")
     colorset(app_assets / "AccentColor.colorset", dusty, ("0.914", "0.604", "0.686"))

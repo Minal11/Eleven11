@@ -10,12 +10,16 @@ struct AffirmationsView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                ElevenColor.background.ignoresSafeArea()
+                ElevenBackground()
 
-                VStack(spacing: 0) {
+                VStack(alignment: .leading, spacing: 0) {
+                    header
+                        .padding(.horizontal, ElevenSpacing.lg)
+                        .padding(.top, ElevenSpacing.sm)
+
                     filterRow
                         .padding(.horizontal, ElevenSpacing.md)
-                        .padding(.top, ElevenSpacing.sm)
+                        .padding(.top, ElevenSpacing.md)
                         .padding(.bottom, ElevenSpacing.md)
 
                     if viewModel.visible(from: affirmations).isEmpty {
@@ -25,17 +29,13 @@ struct AffirmationsView: View {
                     }
                 }
             }
-            .navigationTitle("Affirmations")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
+                    FloatingAddButton {
                         viewModel.editor = .add
-                    } label: {
-                        Image(systemName: "plus")
-                            .fontWeight(.semibold)
                     }
-                    .accessibilityLabel("Add Affirmation")
                 }
             }
             .sheet(item: $viewModel.editor) { destination in
@@ -51,6 +51,15 @@ struct AffirmationsView: View {
                 }
             }
         }
+    }
+
+    private var header: some View {
+        Text("Affirmations")
+            .font(ElevenFont.screenTitle)
+            .foregroundStyle(ElevenColor.primaryText)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, ElevenSpacing.xs)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var filterRow: some View {
@@ -122,7 +131,7 @@ struct AffirmationsView: View {
         VStack(spacing: ElevenSpacing.md) {
             Spacer()
             Text(emptyTitle)
-                .font(.system(size: 22, weight: .light))
+                .font(ElevenFont.affirmation(size: 22))
                 .foregroundStyle(ElevenColor.primaryText)
                 .multilineTextAlignment(.center)
             Text(emptyMessage)
@@ -131,13 +140,7 @@ struct AffirmationsView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, ElevenSpacing.xl)
             if viewModel.filter == .mine || viewModel.filter == .all {
-                Button("Add Affirmation") { viewModel.editor = .add }
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(ElevenColor.softWhite)
-                    .padding(.horizontal, 22)
-                    .padding(.vertical, 12)
-                    .background(ElevenColor.primary)
-                    .clipShape(Capsule())
+                ElevenRoseButton(title: "Add Affirmation") { viewModel.editor = .add }
                     .padding(.top, ElevenSpacing.sm)
             }
             Spacer()

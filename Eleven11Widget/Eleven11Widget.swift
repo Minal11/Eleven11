@@ -8,7 +8,7 @@ struct Eleven11Widget: Widget {
         StaticConfiguration(kind: Self.kind, provider: WidgetTimelineProvider()) { entry in
             Eleven11WidgetEntryView(entry: entry)
                 .containerBackground(for: .widget) {
-                    ElevenColor.background
+                    ElevenGradient.widget
                 }
         }
         .configurationDisplayName("Eleven11")

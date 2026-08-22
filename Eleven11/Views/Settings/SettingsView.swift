@@ -68,10 +68,14 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ElevenColor.background.ignoresSafeArea())
-            .tint(ElevenColor.primary)
+            .background {
+                ElevenBackground()
+                    .ignoresSafeArea()
+            }
+            .tint(ElevenColor.primaryRose)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
+            .toolbarBackground(.hidden, for: .navigationBar)
         }
     }
 
@@ -79,7 +83,7 @@ struct SettingsView: View {
         HStack(alignment: .top, spacing: ElevenSpacing.sm) {
             Text(number)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(ElevenColor.accent)
+                .foregroundStyle(ElevenColor.deepRose)
                 .frame(width: 18, alignment: .leading)
             Text(text)
         }

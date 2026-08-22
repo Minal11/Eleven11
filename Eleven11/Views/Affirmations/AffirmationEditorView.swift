@@ -29,13 +29,23 @@ struct AffirmationEditorView: View {
                     .foregroundStyle(ElevenColor.secondaryText)
 
                 TextEditor(text: $text)
-                    .font(.system(size: 20, weight: .regular))
+                    .font(ElevenFont.affirmation(size: 20))
                     .foregroundStyle(ElevenColor.primaryText)
                     .scrollContentBackground(.hidden)
                     .padding(ElevenSpacing.sm)
                     .frame(minHeight: 180)
-                    .background(ElevenColor.surface)
-                    .clipShape(RoundedRectangle(cornerRadius: ElevenRadius.card, style: .continuous))
+                    .background {
+                        RoundedRectangle(cornerRadius: ElevenRadius.card, style: .continuous)
+                            .fill(.ultraThinMaterial)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: ElevenRadius.card, style: .continuous)
+                                    .fill(ElevenColor.cardSurface.opacity(0.55))
+                            }
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: ElevenRadius.card, style: .continuous)
+                            .stroke(ElevenColor.borderSoft.opacity(0.55), lineWidth: 1)
+                    }
                     .onChange(of: text) { _, newValue in
                         if newValue.count > maxLength {
                             text = String(newValue.prefix(maxLength))
@@ -49,9 +59,13 @@ struct AffirmationEditorView: View {
                 Spacer()
             }
             .padding(ElevenSpacing.lg)
-            .background(ElevenColor.background.ignoresSafeArea())
+            .background {
+                ElevenBackground()
+                    .ignoresSafeArea()
+            }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -63,6 +77,7 @@ struct AffirmationEditorView: View {
                     }
                     .disabled(trimmed.isEmpty)
                     .fontWeight(.semibold)
+                    .foregroundStyle(ElevenColor.deepRose)
                 }
             }
         }

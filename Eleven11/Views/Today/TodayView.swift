@@ -11,7 +11,7 @@ struct TodayView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                ElevenColor.background.ignoresSafeArea()
+                ElevenBackground(style: .immersive)
 
                 if let current = displayed {
                     affirmationLayout(current)
@@ -19,6 +19,7 @@ struct TodayView: View {
                     emptyState
                 }
             }
+            .toolbarBackground(.hidden, for: .navigationBar)
             .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear(perform: refresh)
@@ -31,64 +32,45 @@ struct TodayView: View {
             Text(ElevenBrand.moment)
                 .font(ElevenFont.brand)
                 .tracking(8)
-                .foregroundStyle(ElevenColor.secondaryText)
+                .foregroundStyle(ElevenColor.deepRose)
+                .shadow(color: ElevenColor.glow.opacity(0.28), radius: 12)
                 .padding(.top, ElevenSpacing.lg)
 
             Spacer()
 
-            Text(current.text)
-                .font(.system(size: 32, weight: .light))
-                .foregroundStyle(ElevenColor.primaryText)
-                .multilineTextAlignment(.center)
-                .lineSpacing(8)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, ElevenSpacing.xl)
+            GlassCard(padding: ElevenSpacing.xl) {
+                VStack(spacing: ElevenSpacing.lg) {
+                    Text(current.text)
+                        .font(ElevenFont.hero)
+                        .foregroundStyle(ElevenColor.primaryText)
+                        .multilineTextAlignment(.center)
+                        .lineSpacing(8)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity)
 
-            SourceBadge(isDefault: current.isDefault)
-                .padding(.top, ElevenSpacing.lg)
+                    SourceBadge(isDefault: current.isDefault)
 
-            if isShowingMineFallback {
-                Text("Your collection is empty, so a default affirmation is shown.")
-                    .font(.footnote)
-                    .foregroundStyle(ElevenColor.secondaryText)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, ElevenSpacing.xl)
-                    .padding(.top, ElevenSpacing.sm)
+                    if isShowingMineFallback {
+                        Text("Your collection is empty, so a default affirmation is shown.")
+                            .font(.footnote)
+                            .foregroundStyle(ElevenColor.secondaryText)
+                            .multilineTextAlignment(.center)
+                    }
+                }
             }
+            .padding(.horizontal, ElevenSpacing.lg)
 
             Spacer()
 
             HStack(spacing: ElevenSpacing.lg) {
-                Button {
+                FavoriteButton(isFavorite: current.isFavorite, showsLabel: true) {
                     viewModel.toggleFavorite(context: modelContext, settings: settingsStore.settings)
-                } label: {
-                    Label(
-                        current.isFavorite ? "Favorited" : "Favorite",
-                        systemImage: current.isFavorite ? "heart.fill" : "heart"
-                    )
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(current.isFavorite ? ElevenColor.accent : ElevenColor.primary)
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 12)
-                    .background(ElevenColor.surface)
-                    .clipShape(Capsule())
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(current.isFavorite ? "Remove from favorites" : "Add to favorites")
 
-                Button {
+                ElevenRoseButton(title: "Next", systemImage: "arrow.right") {
                     viewModel.next(affirmations: affirmations, settingsStore: settingsStore)
                     settingsStore.persist()
-                } label: {
-                    Label("Next", systemImage: "arrow.right")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(ElevenColor.softWhite)
-                        .padding(.horizontal, 22)
-                        .padding(.vertical, 12)
-                        .background(ElevenColor.primary)
-                        .clipShape(Capsule())
                 }
-                .buttonStyle(.plain)
                 .accessibilityHint("Show another affirmation")
             }
             .padding(.bottom, ElevenSpacing.xl)
@@ -102,23 +84,17 @@ struct TodayView: View {
             Text(ElevenBrand.moment)
                 .font(ElevenFont.brand)
                 .tracking(8)
-                .foregroundStyle(ElevenColor.secondaryText)
+                .foregroundStyle(ElevenColor.deepRose)
 
             Text("Add an affirmation to begin.")
-                .font(.system(size: 22, weight: .light))
+                .font(ElevenFont.affirmation(size: 22))
                 .foregroundStyle(ElevenColor.primaryText)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, ElevenSpacing.xl)
 
-            Button("Add Affirmation") {
+            ElevenRoseButton(title: "Add Affirmation") {
                 router.selectedTab = .affirmations
             }
-            .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(ElevenColor.softWhite)
-            .padding(.horizontal, 22)
-            .padding(.vertical, 12)
-            .background(ElevenColor.primary)
-            .clipShape(Capsule())
         }
     }
 

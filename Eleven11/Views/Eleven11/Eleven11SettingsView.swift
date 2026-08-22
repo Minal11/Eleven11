@@ -11,6 +11,12 @@ struct Eleven11SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    momentHeader
+                        .listRowInsets(EdgeInsets(top: 12, leading: 0, bottom: 8, trailing: 0))
+                        .listRowBackground(Color.clear)
+                }
+
+                Section {
                     Toggle("Enable Eleven11", isOn: enableBinding)
                 } footer: {
                     Text("Receive a special affirmation moment at 11:11.")
@@ -78,14 +84,33 @@ struct Eleven11SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(ElevenColor.background.ignoresSafeArea())
-            .tint(ElevenColor.primary)
+            .background {
+                ElevenBackground(style: .moment)
+                    .ignoresSafeArea()
+            }
+            .tint(ElevenColor.primaryRose)
             .navigationTitle("Eleven11")
             .navigationBarTitleDisplayMode(.large)
+            .toolbarBackground(.hidden, for: .navigationBar)
             .task {
                 await viewModel.refreshStatus()
             }
         }
+    }
+
+    private var momentHeader: some View {
+        VStack(spacing: 8) {
+            Text(ElevenBrand.moment)
+                .font(ElevenFont.moment)
+                .foregroundStyle(ElevenGradient.rose)
+                .shadow(color: ElevenColor.glow.opacity(0.45), radius: 18)
+                .frame(maxWidth: .infinity)
+            Text("A quiet rose-hour for your affirmations.")
+                .font(.subheadline)
+                .foregroundStyle(ElevenColor.secondaryText)
+        }
+        .padding(.vertical, ElevenSpacing.sm)
+        .accessibilityElement(children: .combine)
     }
 
     private var enableBinding: Binding<Bool> {

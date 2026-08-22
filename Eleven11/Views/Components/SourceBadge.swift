@@ -7,10 +7,16 @@ struct SourceBadge: View {
         Text(isDefault ? "Default" : "My Affirmation")
             .font(.system(size: 12, weight: .medium))
             .tracking(0.4)
-            .foregroundStyle(ElevenColor.secondaryText)
+            .foregroundStyle(ElevenColor.deepRose)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(ElevenColor.surface)
-            .clipShape(Capsule())
+            .background {
+                Capsule()
+                    .fill(ElevenColor.paleBlush.opacity(0.7))
+            }
+            .overlay {
+                Capsule()
+                    .stroke(ElevenColor.borderSoft.opacity(0.55), lineWidth: 1)
+            }
     }
 }

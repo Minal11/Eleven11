@@ -25,14 +25,14 @@ struct Eleven11WidgetEntryView: View {
     private var smallLayout: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(ElevenBrand.moment)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 12, weight: .semibold, design: .serif))
                 .tracking(3)
-                .foregroundStyle(ElevenColor.secondaryText)
+                .foregroundStyle(ElevenColor.deepRose)
 
             Spacer(minLength: 0)
 
             Text(entry.text)
-                .font(.system(size: 14, weight: .regular))
+                .font(.system(size: 14, weight: .regular, design: .serif))
                 .foregroundStyle(ElevenColor.primaryText)
                 .lineSpacing(2)
                 .lineLimit(5)
@@ -52,14 +52,14 @@ struct Eleven11WidgetEntryView: View {
     private var mediumLayout: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(ElevenBrand.moment)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold, design: .serif))
                 .tracking(4)
-                .foregroundStyle(ElevenColor.secondaryText)
+                .foregroundStyle(ElevenColor.deepRose)
 
             Spacer(minLength: 0)
 
             Text(entry.text)
-                .font(.system(size: 18, weight: .regular))
+                .font(.system(size: 18, weight: .regular, design: .serif))
                 .foregroundStyle(ElevenColor.primaryText)
                 .lineSpacing(4)
                 .lineLimit(4)
@@ -80,7 +80,8 @@ struct Eleven11WidgetEntryView: View {
         ZStack {
             AccessoryWidgetBackground()
             Text(ElevenBrand.moment)
-                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .font(.system(size: 16, weight: .semibold, design: .serif))
+                .foregroundStyle(ElevenColor.deepRose)
                 .minimumScaleFactor(0.7)
         }
         .widgetURL(URL(string: "eleven11://today"))
@@ -89,7 +90,8 @@ struct Eleven11WidgetEntryView: View {
     private var rectangularLayout: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(ElevenBrand.moment)
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 11, weight: .semibold, design: .serif))
+                .foregroundStyle(ElevenColor.deepRose)
                 .widgetAccentable()
             Text(entry.text)
                 .font(.system(size: 13, weight: .regular))

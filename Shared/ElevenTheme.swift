@@ -2,11 +2,23 @@ import SwiftUI
 
 enum ElevenFont {
     static func affirmation(size: CGFloat) -> Font {
-        .system(size: size, weight: .regular, design: .default)
+        .system(size: size, weight: .regular, design: .serif)
+    }
+
+    static var hero: Font {
+        .system(size: 34, weight: .regular, design: .serif)
+    }
+
+    static var screenTitle: Font {
+        .system(size: 34, weight: .regular, design: .serif)
     }
 
     static var brand: Font {
-        .system(size: 12, weight: .semibold, design: .default)
+        .system(size: 13, weight: .semibold, design: .serif)
+    }
+
+    static var moment: Font {
+        .system(size: 48, weight: .light, design: .serif)
     }
 
     static var sectionTitle: Font {
@@ -24,7 +36,7 @@ enum ElevenSpacing {
 }
 
 enum ElevenRadius {
-    static let card: CGFloat = 24
+    static let card: CGFloat = 28
     static let pill: CGFloat = 20
     static let button: CGFloat = 16
 }
